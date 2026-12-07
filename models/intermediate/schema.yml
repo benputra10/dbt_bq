@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_orders_per_order
+    description: "Agregasi per order, 1 baris = 1 order. total_sales_per_order = SUM(payment_value) per order_id."
+    columns:
+      - name: order_id
+        description: "ID unik order."
+        tests:
+          - unique
+          - not_null
+      - name: bulan
+        description: "Bulan order, hasil DATE_TRUNC(order_purchase_timestamp, MONTH). Format DATE, contoh 2017-01-01."
+        tests:
+          - not_null
+      - name: total_sales_per_order
+        description: "Total payment_value per order, dari payments."
+        tests:
+          - not_null

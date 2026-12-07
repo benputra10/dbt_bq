@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: mart_monthly_sales
+    description: "Laporan bulanan Olist Jan 2017 - Des 2018, 1 baris = 1 bulan. Hanya order delivered."
+    columns:
+      - name: bulan
+        description: "Bulan laporan, 1 baris = 1 bulan."
+        tests:
+          - unique
+          - not_null
+      - name: total_order
+        description: "COUNT DISTINCT order_id per bulan, hanya delivered."
+        tests:
+          - not_null
+      - name: total_sales
+        description: "SUM(total_sales_per_order) per bulan."
+        tests:
+          - not_null

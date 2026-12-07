@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Orders Olist yang sudah dibersihkan, 1 baris = 1 order. Sumber: olist_dwh.orders."
+    columns:
+      - name: order_id
+        description: "ID unik order, 1 order = 1 baris."
+        tests:
+          - unique
+          - not_null
+      - name: order_status
+        description: "Status order, contoh: delivered, shipped, canceled."
+        tests:
+          - not_null
+      - name: order_purchase_timestamp
+        description: "Waktu order dibeli customer."
+        tests:
+          - not_null
