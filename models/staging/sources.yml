@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: olist_dwh
+    database: bigquery-exc1
+    schema: olist_dwh
+    tables:
+      - name: orders
+      - name: payments
