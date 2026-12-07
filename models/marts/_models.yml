@@ -1,0 +1,10 @@
+version: 2
+models:
+  - name: mart_monthly_sales
+    columns:
+      - name: bulan
+        data_tests:
+          - not_null
+      - name: total_order
+        data_tests:
+          - not_null
